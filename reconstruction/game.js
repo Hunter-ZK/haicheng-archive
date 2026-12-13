@@ -32,7 +32,7 @@ const give=(k,o)=>{if(k&&!s.items[k])s.items[k]={label:names[k]||o?.label||k,tex
 const getItem=(o)=>typeof o.item==='string'?o.item:o.item?.id;
 const tips=['看清墙上的频段牌，再走近接收机。','现场袋与入院袋各有一张底片。灯箱里让两个圆心重合、三角缺口朝上。','搜齐纸本交接和原始审计。仪器按实际时间排列，次日一条不能放在午夜前。','带上中继芯、继电片和授权留底。板从左上通电，右下输出。弹出的灯仅表示有电。','北门撤离更快；只有从东侧柜找到原件，再从东门离开，才有线下签收。','用匹配的插槽送出证物，随后取得两个不同接收端的回执。'];
 const icons=['╵','╴','╷','╶','│','─','└','┌','┐','┘','┬','┤','┴','├','┼'];
-let eng=window.HaichengEngine(canvas,{backdrop:document.querySelector('#keyart')?.src,onTarget(o){cur=o;targetButton.hidden=!o;fog.classList.toggle('hot',!!o);text.textContent=o?.label||'';},onInteract:interact,onMove(p){if(mode!=='play'||m||!s)return;s.pose=p;const idx=Math.floor(p.y)*now().grid[0].length+Math.floor(p.x);(s.positions[s.level]??={})[idx]=1;const n=performance.now();if(n-lastSave>1700){save();lastSave=n;}}});
+let eng=window.HaichengEngine(canvas,{backdrop:document.querySelector('#keyart')?.src,onTarget(o){cur=o;targetButton.hidden=!o;fog.classList.toggle('hot',!!o);text.textContent=o?.label||'';},onInteract:interact,onMove(p){if(mode!=='play'||m||!s)return;s.pose=p;$('#compass').textContent=['东','东南','南','西南','西','西北','北','东北'][(Math.round(p.a*4/Math.PI)%8+8)%8];const idx=Math.floor(p.y)*now().grid[0].length+Math.floor(p.x);(s.positions[s.level]??={})[idx]=1;const n=performance.now();if(n-lastSave>1700){save();lastSave=n;}}});
 eng.setPaused(true);
 function art(){return '<span class="mono">HAICHENG / INCIDENT 0915 <span>◆</span> RECONSTRUCTION</span>';}
 function home(){
@@ -49,7 +49,7 @@ function jump(index,pose=null){
  s.level=index;s.pose=pose;cur=null;signal='';m=null;overlay.hidden=true;mode='play';targetButton.hidden=true;fog.classList.remove('hot');
  $('#cover').hidden=true;$('#play').hidden=false;$('#toolsTop').hidden=false;
  const stage=$('.stage');stage.classList.remove('enter');void stage.offsetWidth;stage.classList.add('enter');
- const l=now();eng.load(l,pose);eng.setPaused(false);if(amb)amb.f.frequency.value=index>2?265:495;
+ const l=now();const angle=pose?.a??l.start[2]??0;$('#compass').textContent=['东','东南','南','西南','西','西北','北','东北'][(Math.round(angle*4/Math.PI)%8+8)%8];eng.load(l,pose);eng.setPaused(false);if(amb)amb.f.frequency.value=index>2?265:495;
  $('#act').textContent='ACT '+String(index+1).padStart(2,'0')+' / '+String(levels.length).padStart(2,'0');
  $('#location').textContent=l.title;$('#locTime').textContent=l.subtitle||'';
  $('#objective').textContent=l.objective;$('#voice').textContent=l.line||'';
@@ -120,7 +120,7 @@ function drawModal(focus=''){
  if(m.type==='route')inner='<div class="paper">'+esc(m.text)+'</div><div class="bar note">'+B('routeGo','走这条路','','primary')+B('dismiss','再看看')+'</div>';
  if(m.type==='map'){
   const {grid}=now(),w=grid[0].length,pose=eng.pose(),cells=s.positions[s.level]||{};
-  inner='<div class="map-visual" style="grid-template-columns:repeat('+w+',1fr)" aria-label="探索地图">'+grid.map((row,y)=>[...row].map((c,x)=>'<i class="'+(c==='.'?'open ':'')+(cells[y*w+x]?'seen ':'')+(x===Math.floor(pose.x)&&y===Math.floor(pose.y)?'you':'')+'"></i>').join('')).join('')+'</div><p class="ann">金色是你的位置。青色是走过的区域。门要走近才能操作。</p>';
+  inner='<div class="map-visual" style="grid-template-columns:repeat('+w+',1fr)" aria-label="探索地图">'+grid.map((row,y)=>[...row].map((c,x)=>'<i class="'+(c==='.'?'open ':'')+(cells[y*w+x]?'seen ':'')+(x===Math.floor(pose.x)&&y===Math.floor(pose.y)?'you':'')+'">'+(x===Math.floor(pose.x)&&y===Math.floor(pose.y)?'<em style="transform:rotate('+pose.a+'rad)">➤</em>':'')+'</i>').join('')).join('')+'</div><p class="ann">上北右东。金色箭头是你的位置与朝向，青色是走过的区域。门要走近才能打开。</p>';
  }
  if(m.type==='puzzle'){
   const p=s.p;
@@ -173,7 +173,7 @@ root.addEventListener('click',e=>{
  if(a==='item'&&!m&&s.items[v]){openModal({type:'paper',title:s.items[v].label,text:s.items[v].text||'已收录到案卷。'});return;}
  if(!m)return;
  if(a==='dismiss'){closeModal();return;}
- if(a==='routeGo'&&m.type==='route'){let {o,route}=m;s.route=route;jump(o.next);notify(route==='east'?'苏晓：我穿过东廊。外侧接应处看见了我的回灯。':'苏晓：我先到北侧接应点。今天不把活人留在这里。');return;}
+ if(a==='routeGo'&&m.type==='route'){let {o,route}=m;s.route=route;if(route==='north')delete s.items.original;jump(o.next);notify(route==='east'?'苏晓：我穿过东廊。外侧接应处看见了我的回灯。':'苏晓：我先到北侧接应点。今天不把活人留在这里。');return;}
  if(m.type!=='puzzle')return;
  if(a==='apply'&&v===m.id)apply(v);
  if(a==='film'&&m.id==='film'){let d=s.p.film;if(v==='rotate')d[2]=(d[2]+90)%360;else{let i=['up','down'].includes(v)?1:0;d[i]=Math.max(-5,Math.min(5,d[i]+(['up','left'].includes(v)?-1:1)));}status='';}

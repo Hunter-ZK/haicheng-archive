@@ -23,7 +23,6 @@ function surface(w=SIDE,h=w){
   c.width=w;c.height=h;
   return c.getContext('2d');
 }
-function solid(grid,x,y){return grid[Math.floor(y)]?.[Math.floor(x)]!=='.';}
 function clear(grid,x,y){
   for(let j=Math.floor(y-RADIUS);j<=y+RADIUS;j++) for(let i=Math.floor(x-RADIUS);i<=x+RADIUS;i++){
     if(grid[j]?.[i]!=='.' && (x-clamp(x,i,i+1))**2+(y-clamp(y,j,j+1))**2 < RADIUS**2) return false;
@@ -42,7 +41,7 @@ function cast(grid,x,y,dx,dy,hit){
   hit.i=i;hit.j=j;hit.side=side;hit.d=Math.max(d,.001);
   let u=side?x+d*dx:y+d*dy;
   u-=Math.floor(u);
-  hit.u=(side?sy<0:sx>0)?1-u:u;
+  hit.u=(side?sy>0:sx<0)?1-u:u;
   return hit;
 }
 const keys={KeyW:'forward',KeyS:'back',KeyA:'left',KeyD:'right',ArrowUp:'forward',ArrowDown:'back',ArrowLeft:'turnL',ArrowRight:'turnR',KeyQ:'turnL',ShiftLeft:'run',ShiftRight:'run',KeyE:'interact',Space:'interact', KeyF:'light'};
@@ -132,8 +131,8 @@ global.HaichengEngine=function(canvas,options={}){
     if(!level)return;
     objects=(level.objects||[]).filter(o=>o&&o.hidden!==true&&isFinite(o.x)&&isFinite(o.y)).map(o=>{
       const kind=o.kind||'desk',color=rgb(o.colour||o.color,p.accent);
-      const key=kind+':'+color.join(',');
-      if(!art.has(key))art.set(key,prop(kind,color));
+      const key=kind+':'+color.join(',')+':'+o.id;
+      if(!art.has(key))art.set(key,prop(kind,color,o.id));
       return {data:o,art:art.get(key),color,visible:false};
     });
     dirty=true;
@@ -156,6 +155,17 @@ global.HaichengEngine=function(canvas,options={}){
     if(focus){options.onInteract?.(focus);return true;}
     return false;
   }
+  function canStand(nx,ny){
+    if(!clear(grid,nx,ny))return false;
+    for(const {data:o} of objects){
+      if(o.passable)continue;
+      const r=o.kind==='person'?.32:.385;
+      const d=(nx-o.x)**2+(ny-o.y)**2;
+      // A save from an earlier build may place the player inside a prop.
+      if(d<r*r&&d<(x-o.x)**2+(y-o.y)**2)return false;
+    }
+    return true;
+  }
   function move(dt){
     const down=k=>pressed.has(k)?1:0;
     const forward=down('forward')-down('back'), lateral=down('right')-down('left');
@@ -168,8 +178,8 @@ global.HaichengEngine=function(canvas,options={}){
       // Sweep in short segments, allowing slide along a wall instead of sticking.
       const n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/.08));
       for(let i=0;i<n;i++){
-        if(clear(grid,x+dx/n,y))x+=dx/n;
-        if(clear(grid,x,y+dy/n))y+=dy/n;
+        if(canStand(x+dx/n,y))x+=dx/n;
+        if(canStand(x,y+dy/n))y+=dy/n;
       }
       const dist=Math.hypot(x-prevX,y-prevY);
       walk+=dist;phase+=dist*6.2;
@@ -210,6 +220,7 @@ global.HaichengEngine=function(canvas,options={}){
     // into world space together so reflections remain anchored while walking.
     for(let row=0;row<Math.max(horizon,h-horizon);row++){
       const z=eye*f/(row+.5),stepX=-sin*z/f,stepY=cos*z/f;
+      const ripple=p.chapter===5&&!noMotion?.014*(Math.sin(z*29+time*1.8)+.38*Math.sin(z*81-time*1.4)):0;
       let wx=x+cos*z-(w*.5-.5)*stepX,wy=y+sin*z-(w*.5-.5)*stepY;
       const v=1/(1+.032*z*z), haze=1-v, rf=fr*haze,gf=fg*haze,bf=fb*haze;
       const below=horizon+row,above=horizon-row-1;
@@ -218,7 +229,8 @@ global.HaichengEngine=function(canvas,options={}){
         const k=(((Math.floor(wy*128)&511)<<9)+(Math.floor(wx*128)&511))*4;
         if(below<h){
           const c=(.8+beam*spot[down])*v, j=down*4;
-          pix[j]=floor[k]*c+rf;pix[j+1]=floor[k+1]*c+gf;pix[j+2]=floor[k+2]*c+bf;pix[j+3]=255;
+          const fk=ripple?(((Math.floor((wy+ripple)*128)&511)<<9)+(Math.floor((wx+ripple)*128)&511))*4:k;
+          pix[j]=floor[fk]*c+rf;pix[j+1]=floor[fk+1]*c+gf;pix[j+2]=floor[fk+2]*c+bf;pix[j+3]=255;
         }
         if(above>=0){
           const c=(.76+beam*.73*spot[up])*v, j=up*4;
@@ -263,7 +275,7 @@ global.HaichengEngine=function(canvas,options={}){
       }
     }
     objects.sort((l,r)=>r.z-l.z);
-    for(const o of objects)if(o.visible)drawProp(ctx,o,depth,w,h,horizon,best===o.data,time,noMotion);
+    for(const o of objects)if(o.visible)drawProp(ctx,o,depth,w,h,p.wet,best===o.data,time,noMotion);
     if(!noMotion) dust(ctx,w,h,a,time,walk);
     ctx.fillStyle=vignette;ctx.fillRect(0,0,w,h);
     if(best!==focus){focus=best;options.onTarget?.(best);}
@@ -560,7 +572,7 @@ function textures(p,grid,backdrop){
 
 // Billboard artwork is painted only on load. The geometry includes feet, side
 // planes and contact shadows; physical dimensions are separate from art pixels.
-function prop(kind,col){
+function prop(kind,col,id){
   const g=surface(384);g.scale(1.5,1.5);
   const {rect,path,oval,text,grad,glow}=tools(g),rnd=random(71);
   const c=css(col),shine=css(blend(col,[255,255,247],.69)),dark='#090f15',edge='#8b9d9f',steel='#40535c',rust='#a48566';
@@ -750,10 +762,10 @@ function prop(kind,col){
     }
   }
   const im=grain(g,445,9);
-  g.putImageData(im,0,0);
+  g.setTransform(1,0,0,1,0,0);g.putImageData(im,0,0);
   return {image:g.canvas,w,h,hotX:hotX/256,hotY:hotY/256};
 }
-function drawProp(g,o,depth,W,H,horizon,active,t,noMotion){
+function drawProp(g,o,depth,W,H,wet,active,t,noMotion){
   const {art,z,width:w,height:h,cx,base,color}=o;
   const x=cx-w/2,y=base-h;
   if(y>H||base<0)return;
@@ -773,7 +785,7 @@ function drawProp(g,o,depth,W,H,horizon,active,t,noMotion){
   glow([0,4,10],cx,base-.015*h,w*.61,h*.089,.94);
   if(base<H){
     g.save();g.translate(0,base);g.scale(1,-.68);
-    g.globalAlpha=.115;g.drawImage(art.image,x,-h,w,h);g.restore();
+    g.globalAlpha=wet?.29:.115;g.drawImage(art.image,x,-h,w,h);g.restore();
     glow(color,lampX,base+h*.21,w*.19,h*.54,.16*strength);
   }
   const alpha=clamp(1-(z-2)*.063,.52,1);
