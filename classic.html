@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1215"><title>海城档案：消失的十一年</title><style>
+:root{color-scheme:dark;--bg:#0b1215;--panel:#121e22;--line:#304449;--text:#ecf3e9;--soft:#afc2ba;--green:#abebc0;--amber:#ffd393;--red:#ff9f90}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 55% 0%,#183034,transparent 65%),var(--bg);color:var(--text);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}a{color:var(--green)}button{font:inherit;min-height:44px;border:1px solid var(--line);border-radius:7px;background:#1a2a2d;color:var(--text);padding:.55rem .9rem;text-align:left;cursor:pointer}button:hover:not(:disabled){background:#273e3e;border-color:var(--green)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}h1,h2,h3,p{margin:0 0 .65em}h1,h2,h3{line-height:1.2}h1{font-size:clamp(2.5rem,10vw,6.5rem);letter-spacing:.03em}h2{font-size:clamp(1.65rem,5vw,3rem)}h3{font-size:1.1rem}small,.muted{color:var(--soft)}.frame{max-width:1110px;margin:auto;padding:0 clamp(14px,4vw,38px) 3rem}.strip{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:1rem 0;border-bottom:1px solid var(--line);margin-bottom:1.4rem}.tag{font:700 .76rem/1.4 ui-monospace,monospace;letter-spacing:.13em;color:var(--green)}.tag.alert{color:var(--amber)}.hero{padding:clamp(3rem,14vh,8rem) 0 2.5rem;position:relative}.hero p{max-width:35rem}.hero .subtitle{font-size:1.24rem;color:var(--amber)}.hero:after{content:"0915";position:absolute;z-index:-1;right:0;top:5%;color:#8adebe12;font-size:clamp(7rem,24vw,17rem);letter-spacing:-.1em;line-height:1}.primary{background:var(--green);color:#092419;border-color:var(--green);font-weight:700}.primary:hover:not(:disabled){color:var(--text)}.radio{border-left:3px solid var(--amber);background:#1d2423;padding:1rem 1.2rem;margin:1rem 0 1.3rem}.radio p{margin:.45rem 0 0}.grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:1rem;align-items:start}.panel{border:1px solid var(--line);background:var(--panel);padding:clamp(12px,2vw,22px);border-radius:10px;margin-bottom:1rem}.cards,.options,.inline{display:flex;gap:.55rem;flex-wrap:wrap}.cards button{flex:1 1 43%}.options button{width:100%}.selected{border-color:var(--green);color:var(--green)}.document{margin-top:1rem;padding:1rem;border:1px dashed #627b77;border-radius:6px;background:#101719}.document small{display:block;margin-bottom:.4rem}.marker{font-size:.75rem;color:var(--green)}.notice{color:var(--amber);min-height:1.55em;margin:.5em 0}.bad{color:var(--red)}.track{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:.9rem 0 0}.track i{height:4px;background:var(--line);border-radius:3px}.track i.done{background:var(--green)}.track i.now{background:var(--amber)}.timer{font:700 1.1rem ui-monospace,monospace;color:var(--amber)}.timeline li{margin:.25em 0}.end{max-width:48rem;margin:3rem auto}.end .radio{margin-bottom:1.6rem}summary{cursor:pointer;min-height:44px;display:list-item;padding:.55rem 0;color:var(--green)}ol{padding-left:1.45em}.foot{color:var(--soft);margin-top:2rem;font-size:.84rem}.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}@media(max-width:760px){.grid{display:block}.strip{align-items:flex-start}.strip button{font-size:.85rem}.hero{padding-top:4rem}}@media(prefers-reduced-motion:no-preference){button{transition:background-color .13s,border-color .13s}}
+</style></head><body><div id="app"></div><noscript>启用 JavaScript 后即可离线游玩。</noscript><script>
+const CASES=[
+  {
+    "title": "档案室的第二声呼吸",
+    "sub": "2015 年 6 月 12 日 · 海城公安局，23:42",
+    "radio": "林默把父亲的牺牲报告放回柜子。铁门在他身后自动落锁。对讲机响了两次：『别按最亮的那个按钮。刚才有人也是那么告诉我的。』",
+    "objective": "确认苏晓所在的位置。她只能读出房间里看得见的东西。",
+    "files": [
+      [
+        "门框拓印",
+        "苏晓 / 现场",
+        "墙上有一块翻转的黄铜牌。背面压着旧厂徽，下面是「以南 C-02」。地板以下没有车声，只听见远处的水泵。"
+      ],
+      [
+        "旧建筑索引",
+        "工务 / 原始底图",
+        "C-02：西郊以南药业旧址地下二层，中继检修间。C-20：远山制药新楼地面车间。H-02：海城医院设备间。"
+      ],
+      [
+        "匿名救援指令",
+        "接收人未登记",
+        "『她在海城医院。不要核对，立即打开白灯旁的门。』纸面没有门号，也没有签收记录。"
+      ],
+      [
+        "旧案起始页",
+        "林建国 / 手记",
+        "9·15 案两名四岁女孩，一人死亡、一人生还。林建国当年要求封存两套身份记录，未被批准。"
+      ]
+    ],
+    "need": [
+      0,
+      1
+    ],
+    "ask": "该向哪一个地点发送第一条路线指令？",
+    "opts": [
+      [
+        "海城医院 H-02",
+        "匿名信没有能与门框拓印匹配的编号。"
+      ],
+      [
+        "以南药业地下 C-02",
+        ""
+      ],
+      [
+        "远山制药 C-20",
+        "C-20 是地面车间，和现场牌号也不同。"
+      ]
+    ],
+    "hint": "别用对方声称的地址，把现场门牌和原始底图逐字对照。",
+    "win": "『C-02……对了。』苏晓压低声音。『林默，你怎么知道我在下面？』她第一次叫出了你的名字。"
+  },
+  {
+    "title": "名字写在胶布上",
+    "sub": "2004 年 9 月 15 日 · 9·15 案的两份入场记录",
+    "radio": "苏晓在检修间发现一只旧鞋盒。盒盖上有人用铅笔写着：『别用姓名找孩子。姓名不是她们带进来的。』",
+    "objective": "把绑架后留在两个女孩身上的编号对起来。",
+    "files": [
+      [
+        "事前保管单",
+        "钱宅 / 2004-09-14",
+        "保姆签认：钱晓蝶当天佩戴银锁，内侧刻 D-17；苏家登记的孩子佩戴布腕带，绣着 G-04。签名旁有两件物品的编号照片。"
+      ],
+      [
+        "现场封袋副本",
+        "未誊写 / 双签",
+        "G-04 随死者衣物封存；D-17 由生还女孩攥在掌心，急诊接收时未离手。交接员分别记录了封签编号。 封袋员另记：两名女孩同时入场，物品编号没有在入场后重贴。"
+      ],
+      [
+        "誊写后卷宗",
+        "9·15 / 官方归档",
+        "死者「钱晓蝶」，生还者「苏晓」。两个姓名由同一个人后补，没有原始签名。"
+      ],
+      [
+        "急诊体检摘要",
+        "海城医院 / 复印件",
+        "生还女孩的体征与钱家旧体检有相符之处。医生加签：体征仅作交叉核验，不能独立确认亲缘。"
+      ]
+    ],
+    "need": [
+      0,
+      1
+    ],
+    "ask": "哪一项可以作为交换过姓名的调查假设？",
+    "opts": [
+      [
+        "官方名字可靠，银锁只是赎金",
+        "封袋和入场记录给出的是连续保管链，不支持笼统忽略。"
+      ],
+      [
+        "仅凭体征就能确认生父",
+        "体征不能独立确认亲缘，先用两份原始交接记录。"
+      ],
+      [
+        "生还者对应 D-17，档案姓名被对调",
+        ""
+      ]
+    ],
+    "hint": "分别找事前属于钱晓蝶的物件和事后那件物品的去向。",
+    "win": "苏晓很久没说话。『我妈妈姓苏。就算那本卷宗写错了，她还是我妈妈。』她把两张副本塞进外套。"
+  },
+  {
+    "title": "死亡报告的第八分钟",
+    "sub": "2004 年 12 月 15 日 · 海城医院 ICU",
+    "radio": "头顶的广播开始播报档案轮转。随后，一个陌生男人替苏晓回答：『你父亲的报告早就签过。』",
+    "objective": "指出死亡报告里哪一项被两份独立证据推翻。",
+    "files": [
+      [
+        "病区原始交接",
+        "护士站 / 纸本",
+        "23:34：林建国状态稳定。23:39：王方（工号 AN-089）签领了有争议的临时医嘱。23:42：抢救记录开始。"
+      ],
+      [
+        "写入审计副本",
+        "林建国 / 预留封存",
+        "临时医嘱显示为『23:20，主治医师已确认』。独立审计条目：此字段在次日 00:08 由王方账号覆写，先前为空。"
+      ],
+      [
+        "牺牲报告",
+        "归档版",
+        "报告将死亡称为入院旧伤的自然恶化，并写明值班期间无临时医嘱。"
+      ],
+      [
+        "同名人员索引",
+        "异议附件",
+        "王方（AN-089）是当班医生，与两名同名居民无关。镜面控股后来向其汇款，但汇款本身不能独立说明死因。"
+      ]
+    ],
+    "need": [
+      0,
+      1
+    ],
+    "ask": "这条证据链能稳妥证明什么？",
+    "opts": [
+      [
+        "临时医嘱存在，且其确认记录被事后改写",
+        ""
+      ],
+      [
+        "只凭汇款即可证明具体死因",
+        "它能提示关联，但不能替代原始医嘱与写入审计。"
+      ],
+      [
+        "主治医师 23:20 亲自签过",
+        "这是覆写后的显示值，不是原始签名。"
+      ]
+    ],
+    "hint": "区别显示在报告上的时间和实际写入的时间。",
+    "win": "一把钥匙从卷底滑到桌面。父亲在钥匙上只刻了四个字：『不要替我。』"
+  },
+  {
+    "title": "镜面没有正面",
+    "sub": "2015 年 · 以南旧址，B2 到 B1",
+    "radio": "苏晓爬上半层。门后传来同一句广播的第三遍。每次在『请留在原地』之后，录音里都有一阵一模一样的玻璃碎声。",
+    "objective": "找到保管原件的人，再决定走哪一条路。",
+    "files": [
+      [
+        "租赁回执",
+        "西郊园区 / 合同副联",
+        "镜面控股租用了以南旧址 C-02；从 C-02 取送原件需要中继钥匙。最后签领人：李梅英（经手人），最后授权人：郑远山。"
+      ],
+      [
+        "独立留底",
+        "李梅英 / 证词摘记",
+        "『我是财务经手人，不是控制人。郑远山的确认函与王方汇款凭证在 R-7 架，我把钥匙交给苏贞。』末页另记：东廊断水，北门直接通外侧。 她说郑急着在原件解封前处置收购凭证。钱氏遗嘱把股权留给经过验证的血亲；被写成死亡的继承人，再没有人去安排那次验证。"
+      ],
+      [
+        "访客地图",
+        "园区 / 实测",
+        "东廊：经过 R-7 架和旧中继，通外侧但慢。北门：跳过原件架，更快抵达救援端。两路最终都能到外侧。"
+      ],
+      [
+        "远山来信",
+        "未认证来电转写",
+        "『李梅英是老板，一切都是她的决定。我们只负责保管。』发件人拒绝出示授权记录。 苏晓认出了这个声音：对方曾冒充替苏贞办事的人，将她骗到旧址，说那里有她的出生档案。"
+      ]
+    ],
+    "need": [
+      0,
+      1
+    ],
+    "ask": "当前能区分经手人和授权人的组合是什么？",
+    "opts": [
+      [
+        "李梅英经手，郑远山授权，去核 R-7 原件",
+        ""
+      ],
+      [
+        "李梅英授权，因为她签领过钥匙",
+        "签领栏不是授权栏；这是两个签名。"
+      ],
+      [
+        "苏贞控制镜面控股，因为她拿到过钥匙",
+        "递交钥匙不能证明控制关系。"
+      ]
+    ],
+    "hint": "在同一张回执上分清『签领』和『授权』，再用独立留底交叉验证。",
+    "win": "你把广播录音和原信号错开重听。重复里终于露出一个活人的声音：『我在门外。别让他们先找到你。』"
+  },
+  {
+    "title": "R-7：别相信广播",
+    "sub": "2015 年 · 外侧出口，信号临界",
+    "radio": "两种声音同时从对讲机挤出来。一个叫苏晓等候接收；另一个叫她先看门边。苏晓说：『我只信你告诉我看到了什么。』",
+    "objective": "用现场标记验证真正的接收门；路线会决定你能提交哪一级证据。",
+    "files": [
+      [
+        "双门记录",
+        "苏晓 / 实时报读",
+        "左门：救援字样，门边是白灯，通行串 W-0。右门：没有字，铜牌编号 R-7，观察玻璃上有一道新的横线。"
+      ],
+      [
+        "接收方确认",
+        "值守员 / 独立回话",
+        "玻璃横线是刚刚留下的接头标记。真正接收点用铜牌编号，不用『救援』标语。"
+      ],
+      [
+        "中继状态",
+        "终端 / 本地反馈",
+        "只有东廊经过原件架，能带出独立双签原件；如果错失传递窗口，原件无法交接，摘要仍可提交。"
+      ],
+      [
+        "苏贞留言",
+        "未寄出信 / 证词",
+        "『我没有把你叫错。那年，我只能在收养登记写一个名字。你叫什么，等你见到我，自己告诉我。』 夹页是一张报案回执：苏贞在苏晓被引走后立即报警，主动交出了钥匙。此刻她和接收方留在外侧。"
+      ]
+    ],
+    "need": [
+      0,
+      1
+    ],
+    "ask": "让苏晓向哪一个接收点移动？",
+    "opts": [
+      [
+        "白灯门 W-0",
+        "门名只是标语，和独立确认的现场标记不符合。"
+      ],
+      [
+        "停在原地听广播安排",
+        "广播是循环录音，接收方已提供可核对标志。"
+      ],
+      [
+        "有横线的铜牌门 R-7",
+        ""
+      ]
+    ],
+    "hint": "让两个独立渠道描述同一块玻璃和同一块牌。",
+    "win": "苏晓的声音突然离远，然后出现在走廊的另一头，不再经过电流。"
+  },
+  {
+    "title": "最后一次提交",
+    "sub": "2015 年 6 月 13 日 · 海城，00:07",
+    "radio": "天没亮。苏晓把银锁放在两份卷宗之间。『他们总让我替别人活。写吧。这次用我的名字签。』",
+    "objective": "把三条已经证实的事实，与仍待核实的推测分开。",
+    "files": [
+      [
+        "身份链摘要",
+        "案件板 / 已核实",
+        "事前物证编号与事后封袋交接一致，证明卷宗姓名错配；不能仅据体征确认生父。"
+      ],
+      [
+        "医院链摘要",
+        "案件板 / 已核实",
+        "交接与写入审计共同证明临时医嘱存在、确认记录遭事后改写；具体死因应重鉴。"
+      ],
+      [
+        "授权链摘要",
+        "案件板 / 已核实",
+        "两份独立记录把镜面控股、郑远山的授权和王方的资金线索连在一起；根据线路，可附原件或摘要。"
+      ],
+      [
+        "三方签收页",
+        "待提交",
+        "苏晓可用现在的姓名签作证人。电子回执有两个独立收件方，签收后不能在案内倒退。 接收方已确认苏晓脱险，旧址交由值守人员看护。"
+      ]
+    ],
+    "need": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ask": "提交哪一份结论才能立得住？",
+    "opts": [
+      [
+        "提交既有报告，不承认身份错配",
+        "放弃了两张一致的原始交接单。"
+      ],
+      [
+        "提交三条可核事实，请求保护证人并重开调查",
+        ""
+      ],
+      [
+        "提交已确定全部亲缘和死因的定案意见",
+        "这超出了证据。真正有力的案卷指出哪些还没被证明。"
+      ]
+    ],
+    "hint": "一份能重启调查的证据包，不需要假装已经定案。",
+    "win": "你点下发送。第二个签收灯亮起时，苏晓才允许自己松开手。"
+  }
+];
+
+const KEY='haicheng.archive.solo.v1', N=CASES.length;
+const EVENTS=[['次日 00:08','审计记录到确认字段被改写'],['23:42','抢救开始'],['23:34','纸本交班记为状态稳定'],['23:39','当班人员签领临时医嘱']];
+const ORDER=[2,3,1,0];
+const fresh=()=>({v:1,i:0,read:[],pins:[],order:[],timeline:false,solved:false,route:null,mistakes:0,hints:0});
+function load(){
+ try{
+  const x=JSON.parse(localStorage.getItem(KEY)); if(!x||x.v!==1||!Number.isInteger(x.i)||x.i<0||x.i>N)return null;
+  const valid=(v,max)=>Array.isArray(v)?[...new Set(v.filter(n=>Number.isInteger(n)&&n>=0&&n<max))]:[];
+  return {...fresh(),i:x.i,read:valid(x.read,4),pins:valid(x.pins,4).filter(n=>valid(x.read,4).includes(n)),order:valid(x.order,4),timeline:x.timeline===true,solved:x.solved===true,route:['east','north'].includes(x.route)?x.route:null,mistakes:Number.isInteger(x.mistakes)?Math.max(0,Math.min(2,x.mistakes)):0,hints:[1,2].includes(x.hints)?x.hints:0};
+ }catch{return null;}
+}
+let s=load(), screen='home', active=null, feedback='', bad=false, storage=true;
+const app=document.querySelector('#app');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const button=(act,t,{value='',cls='',disabled=false,pressed}={})=>'<button type="button" data-act="'+act+'" data-value="'+value+'" class="'+cls+'" '+(disabled?'disabled ':'')+(pressed===undefined?'':'aria-pressed="'+pressed+'"')+'>'+esc(t)+'</button>';
+const same=(a,b)=>a.length===b.length&&b.every(n=>a.includes(n));
+const stamp=()=>{try{localStorage.setItem(KEY,JSON.stringify(s));}catch{storage=false;}};
+const setNote=(t,isBad=false)=>{feedback=t;bad=isBad};
+function render(focus=null){
+ let content;
+ if(screen==='home'){
+  content='<section class="hero"><p class="tag">HAICHENG ARCHIVE · FICTIONAL CASE 0915</p><h1 tabindex="-1">海城档案</h1><p class="subtitle">消失的十一年</p><p>一份早已封存的绑架案，一次不该响起的呼叫。你是林默。深夜的警务终端只连着一个人：失踪的苏晓。</p><div class="inline">'+(s?button('resume',s.i===N?'重看结局':'继续调查',{cls:'primary'}):'')+button('start',s?'开始新档案':'接通对讲机',{cls:s?'':'primary'})+'</div></section><p class="muted">单人 · 六章 · 双结局 · 全程无真实倒计时</p><p class="foot">虚构故事。包含失踪、死亡和轻度惊悚描写。无闪烁、无强制音频。</p>';
+ } else if(s.i===N){
+  const complete=s.route==='east'&&s.mistakes<2;
+  content='<section class="end"><p class="tag">CASE 0915 · 已确认签收</p><h2 tabindex="-1">'+(complete?'结局一：两盏签收灯':'结局二：活着的署名')+'</h2><div class="radio"><span class="tag alert">尾声 · 三个月后</span><p>'+(complete?'苏晓获救。R-7 原件与独立副本均已签收，专案组因此冻结了镜面控股的记录，调查郑远山的授权及王方的改写。林建国的死亡报告被撤回，等待重鉴。':'苏晓获救。提交的摘要保住了重启调查和证人保护的机会，但 R-7 的双签原件没有带出；资金链尚不能定论。林建国的死亡报告进入复核。')+'</p><p>苏晓与苏贞重逢。警方更正了两份女孩的卷宗，给未获确认的亲缘单独立案。签收栏里，证人用自己的手写下了两个字：苏晓。</p></div><p class="muted">已完成 6/6 章 · '+(s.route==='east'?'东廊':'北门')+'路线</p><div class="inline">'+button('replay','从分岔重玩，探索另一结局',{cls:'primary'})+button('home','返回封面')+'</div></section>';
+ } else {
+  const c=CASES[s.i], doc=c.files[active], ready=same(s.pins,c.need)&&(s.i!==2||s.timeline);
+  const phase=s.i<2?'信号连通':s.i<4?'档案轮转中':'接收窗口开启';
+  const track='<div class="track" aria-hidden="true">'+CASES.map((_,i)=>'<i class="'+(i<s.i?'done':i===s.i?'now':'')+'"></i>').join('')+'</div>';
+  const docHtml=doc?'<article class="document" aria-label="打开的档案"><h3 tabindex="-1" id="doc-heading">'+esc(doc[0])+'</h3><small>'+esc(doc[1])+'</small><p>'+esc(doc[2])+'</p>'+button('pin',s.pins.includes(active)?'撤下证据':'钉上证据板',{value:active,disabled:s.solved,pressed:s.pins.includes(active)})+'</article>':'<p class="muted">选择一份档案，阅读后可以钉上证据板。</p>';
+  const timeline=s.i===2?'<div class="panel"><h3>重排医院时间轴</h3><p class="muted">按真实发生的先后追加；以午夜为分界。</p><ol class="timeline">'+s.order.map(k=>'<li>'+esc(EVENTS[k].join(' · '))+'</li>').join('')+'</ol><div class="cards">'+EVENTS.map((x,i)=>button('event',x.join(' · '),{value:i,disabled:s.timeline||s.order.includes(i)})).join('')+'</div><div class="inline" style="margin-top:.5rem">'+button('undo','撤回最后一步',{disabled:s.timeline||!s.order.length})+button('checkTime',s.timeline?'顺序已核实':'核对顺序',{disabled:s.timeline||s.order.length!==4})+'</div></div>':'';
+  let puzzle='<p><strong>'+esc(c.ask)+'</strong></p><div class="options">'+c.opts.map(([title],i)=>button('answer',title,{value:i,disabled:s.solved})).join('')+'</div>';
+  if(!s.solved) puzzle+='<div class="inline" style="margin-top:.7rem">'+button('checkPins','核对证据板')+button('hint',s.hints?'查看下一步提示':'需要一点提示',{disabled:s.hints===2})+'</div>'+(s.hints?'<p class="notice">'+esc(s.hints===1?c.hint:'本章可用的证据：'+c.need.map(k=>c.files[k][0]).join('、'))+'</p>':'');
+  if(s.solved) puzzle='<p class="notice"><strong>证据链已核实</strong></p><p>'+esc(c.win)+'</p>'+(s.i===3?'<p class="muted">选择一次。北门更稳；东廊能带走双签原件，但下一章两次误呼就会失去原件。</p><div class="options">'+button('route','走东廊 · 争取带出双签原件',{value:'east',cls:'primary'})+button('route','走北门 · 优先护送苏晓',{value:'north'})+'</div>':button('next',s.i===N-1?'发送证据包':'进入下一章',{cls:'primary'}));
+  const pinned=s.pins.map(k=>c.files[k][0]);
+  content='<section><p class="tag">第 '+(s.i+1)+' 章 / '+N+' · '+phase+'</p><h2 tabindex="-1">'+esc(c.title)+'</h2><p class="muted">'+esc(c.sub)+'</p>'+track+'<div class="radio"><span class="tag alert">▮▮ SIGNAL / 对讲机</span><p>'+esc(c.radio)+'</p></div></section><div class="grid"><section class="panel"><h3>档案柜 <span class="marker">'+s.read.length+'/4 已读</span></h3><div class="cards">'+c.files.map(([title],i)=>button('file',title+(s.pins.includes(i)?' · 已钉':s.read.includes(i)?' · 已读':''),{value:i,cls:active===i?'selected':'',pressed:active===i})).join('')+'</div>'+docHtml+'</section><section><div class="panel"><h3>本章任务</h3><p>'+esc(c.objective)+'</p><p class="muted">钉上支持结论的 '+c.need.length+' 份关键证据，再提交判断。</p><p class="marker">证据板：'+(pinned.length?esc(pinned.join(' / ')):'尚无')+'</p>'+(s.i===4&&s.route==='east'?'<p class="timer">原件余裕 '+(2-s.mistakes)+'/2</p>':'')+'</div>'+timeline+'<div class="panel"><h3>提交推断</h3>'+puzzle+'<p id="notice" tabindex="-1" class="notice '+(bad?'bad':'')+'" role="status">'+esc(feedback||(!s.solved&&ready?'证据板已就绪，可以提交。':''))+'</p></div></section></div>'+(s.i>0?'<details class="panel"><summary>回看已核实线索</summary><ol>'+CASES.slice(0,s.i).map(q=>'<li>'+esc(q.title+'：'+q.opts.find(o=>!o[1])[0])+'</li>').join('')+'</ol></details>':'');
+ }
+ app.innerHTML='<div class="frame"><header class="strip"><span class="tag">▰ 海城档案 / 调查终端</span>'+(screen==='home'?'<small>离线单人版</small>':button('home','保存并返回封面'))+'</header><main>'+content+'</main><footer class="foot">'+(storage?'本机档案 · 无联网请求':'无法写入本机存档，本次进度只在页面内保留')+'</footer></div>';
+ if(focus==='title'){app.querySelector('h1,h2')?.focus({preventScroll:true});window.scrollTo(0,0);}
+ else if(focus==='doc')app.querySelector('#doc-heading')?.focus();
+ else if(focus==='note')app.querySelector('#notice')?.focus();
+ else if(focus==='advance')app.querySelector('[data-act="next"], [data-act="route"]')?.focus();
+}
+function move(to){s.i=to;s.read=[];s.pins=[];s.hints=0;s.solved=false;s.order=[];s.timeline=false;active=null;setNote('');stamp();}
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-act]');if(!b||b.disabled)return;
+ const a=b.dataset.act,n=Number(b.dataset.value);
+ let focus=null;
+ if(a==='start'){
+  if(s&&!window.confirm('开始新档案会覆盖当前游戏存档。继续吗？'))return;
+  s=fresh();screen='play';move(0);focus='title';
+ }else if(a==='resume'){if(!s)return;screen='play';setNote('');focus='title';}
+ else if(a==='home'){screen='home';focus='title';}
+ else if(a==='replay'&&s.i===N){s.route=null;s.mistakes=0;move(3);focus='title';}
+ else if(screen==='play'&&s.i<N){
+  const c=CASES[s.i];
+  if(a==='file'){active=n;if(!s.read.includes(n))s.read.push(n);focus='doc';}
+  else if(!s.solved&&a==='pin'&&s.read.includes(n)){
+   if(s.pins.includes(n))s.pins=s.pins.filter(k=>k!==n);
+   else if(s.pins.length<c.need.length)s.pins.push(n);
+   else{setNote('证据板已满。先撤下一份，再换上这份。',true);focus='note';}
+  }else if(a==='hint'&&!s.solved){s.hints=Math.min(2,s.hints+1);focus='note';}
+  else if(a==='checkPins'&&!s.solved){setNote(same(s.pins,c.need)?'证据板核对通过。':'还有证据不匹配。优先选独立原件或现场记录，而不是转述。',!same(s.pins,c.need));focus='note';}
+  else if(s.i===2&&!s.timeline&&a==='event'&&!s.order.includes(n)){s.order.push(n);setNote('');}
+  else if(s.i===2&&!s.timeline&&a==='undo'){s.order.pop();setNote('');}
+  else if(s.i===2&&!s.timeline&&a==='checkTime'){
+   s.timeline=ORDER.every((k,i)=>s.order[i]===k);
+   setNote(s.timeline?'时间轴核实通过。':'顺序不对。午夜后的记录要放在最后。',!s.timeline);focus='note';
+  }else if(a==='answer'&&!s.solved&&c.opts[n]){
+   if(!same(s.pins,c.need))setNote('先钉上足以支持结论的关键证据。',true);
+   else if(s.i===2&&!s.timeline)setNote('先核对医院时间轴。',true);
+   else if(c.opts[n][1]){
+    if(s.i===4&&s.route==='east'){
+     const prev=s.mistakes;s.mistakes=Math.min(2,s.mistakes+1);
+     setNote(c.opts[n][1]+(s.mistakes===2&&prev===1?' 窗口关闭：原件无法外送，摘要仍可提交。':''),true);
+    }else setNote(c.opts[n][1],true);
+   }else{s.solved=true;setNote('');}
+   focus=s.solved?'advance':'note';
+  }else if(a==='route'&&s.i===3&&s.solved&&['east','north'].includes(b.dataset.value)){s.route=b.dataset.value;move(4);focus='title';}
+  else if(a==='next'&&s.solved&&s.i!==3){move(s.i+1);focus='title';}
+  stamp();
+ }
+ render(focus);
+ if(focus===null) app.querySelector('button[data-act="'+a+'"][data-value="'+b.dataset.value+'"]')?.focus({preventScroll:true});
+});
+render();
+
+</script></body></html>
